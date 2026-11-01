@@ -44,14 +44,18 @@ public class ConsoleBackgroundService : BackgroundService
             var (output, statistics) = _outputBuilder.BuildOutput(schemas);
             _outputWriter.Write(output);
             _statisticPrinter.Print(statistics);
+            Console.WriteLine("Completed processing");
         }
         catch (Exception e)
         {
-            Console.WriteLine("Application finished with error: " + e.Message);
+            Environment.ExitCode = 1;
+            Console.Error.WriteLine("Application finished with error: " + e.Message);
+        }
+        finally
+        {
+            _applicationLifetime.StopApplication();
         }
 
-        Console.WriteLine("Completed processing");
-        _applicationLifetime.StopApplication();
         return Task.CompletedTask;
     }
 }

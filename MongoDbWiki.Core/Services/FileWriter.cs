@@ -14,14 +14,7 @@ public class FileWriter : IWriter<string>
 
     public void Write(string output)
     {
-        try
-        {
-            File.WriteAllText(_outputPath, output);
-            Console.WriteLine($"Successfully wrote output to {_outputPath}");
-        }
-        catch (Exception e)
-        {
-            Console.WriteLine($"Error writing output to {_outputPath}: {e.Message}");
-        }
+        File.WriteAllText(_outputPath, output);
+        Console.WriteLine($"Successfully wrote output to {_outputPath}");
     }
 }

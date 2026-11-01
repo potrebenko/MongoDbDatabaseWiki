@@ -1,6 +1,4 @@
 using Microsoft.Extensions.Options;
-using MongoDB.Bson;
-using MongoDB.Driver;
 using MongoDbWiki.Core.Configuration;
 
 namespace MongoDbWiki.Core.Services;
@@ -20,36 +18,9 @@ public class MongoDbProviderFactory : IMongoDbProviderFactory
 
         foreach (var mongoDbConnectionSetting in _connectionOptions.ConnectionStrings)
         {
-            var mongoDbProvider = new MongoDbProvider(mongoDbConnectionSetting.ConnectionString);
-            if (PingDatabase(mongoDbProvider.Database))
-            {
-                providers.Add(mongoDbProvider);
-            }
-            else
-            {
-                Console.WriteLine($"Warning: DB {mongoDbProvider.DatabaseName} isn't reachable: {mongoDbConnectionSetting.ConnectionString}");
-            }
+            providers.Add(new MongoDbProvider(mongoDbConnectionSetting.ConnectionString));
         }
         
         return providers;
-    }
-
-    private bool PingDatabase(IMongoDatabase? database)
-    {
-        try
-        {
-            if (database == null)
-            {
-                return false;
-            }
-
-            var command = new BsonDocument("ping", 1);
-            database.RunCommand<BsonDocument>(command);
-            return true;
-        }
-        catch
-        {
-            return false;
-        }
     }
 }
